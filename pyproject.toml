@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "horaco-cli"
+version = "0.1.0"
+description = "Fast, dependency-free CLI for Horaco / GoodTop ZX310S-8T2XS (MaxLinear MxL86282S) 2.5G/10G web-managed switches"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Zaki Fodil"}]
+keywords = ["horaco", "switch", "zx310s-8t2xs", "mxl86282s", "maxlinear", "networking", "cli", "vlan"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking",
+]
+
+[project.scripts]
+horaco = "horaco_cli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ZakiFodil/horaco-cli"
+Repository = "https://github.com/ZakiFodil/horaco-cli"
+Issues = "https://github.com/ZakiFodil/horaco-cli/issues"
+
+[tool.setuptools.packages.find]
+include = ["horaco_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
